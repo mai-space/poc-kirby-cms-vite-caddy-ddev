@@ -1,0 +1,9 @@
+Title: Journal
+
+----
+
+Slug: journal
+
+----
+
+Intro: Short notes on technology, language and accessibility.

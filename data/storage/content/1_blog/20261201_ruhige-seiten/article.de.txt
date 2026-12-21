@@ -1,0 +1,23 @@
+Title: Ruhige Seiten bleiben schnell
+
+----
+
+Date: 2026-12-01
+
+----
+
+Intro: Wenig Ballast hilft Leserinnen und Lesern mehr als ein weiteres Widget.
+
+----
+
+Description: Warum eine ruhige Seite mit wenig JavaScript schneller und klarer bleibt.
+
+----
+
+Text:
+
+Eine Seite wird langsam, wenn sie mehr lädt als sie zeigt. Schriften, Skripte und große Bilder kosten Zeit, bevor der erste Absatz erscheint.
+
+Diese Demo lädt ein gebündeltes Stylesheet und ein kleines Skript. Das Menü auf schmalen Bildschirmen ist die einzige Interaktion, die JavaScript braucht.
+
+Wer ohne JavaScript liest, sieht die Navigation trotzdem, sobald das Fenster breit genug ist. Auf kleinen Bildschirmen bleibt der Inhalt ohne Menü erreichbar, weil jede Seite eigene Links trägt.

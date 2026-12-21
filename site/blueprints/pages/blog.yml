@@ -1,0 +1,10 @@
+title: Journal
+
+fields:
+  intro:
+    type: textarea
+    label: Einleitung
+  articles:
+    type: pagelist
+    label: Beiträge
+    blueprints: article

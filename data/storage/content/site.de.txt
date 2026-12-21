@@ -1,0 +1,17 @@
+Title: Nordlicht
+
+----
+
+Description: Ein kleines Journal über ruhige Websites, klare Sprache und Seiten, die schnell und zugänglich bleiben.
+
+----
+
+Author: Nordlicht Redaktion
+
+----
+
+Email: redaktion@example.test
+
+----
+
+Copyright: © 2026 Nordlicht

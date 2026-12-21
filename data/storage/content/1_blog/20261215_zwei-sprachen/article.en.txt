@@ -1,0 +1,27 @@
+Title: Two languages, clear addresses
+
+----
+
+Slug: two-languages-clear-addresses
+
+----
+
+Date: 2026-12-15
+
+----
+
+Intro: The default language lives at the root, English under /en.
+
+----
+
+Description: How the demo connects German and English addresses, hreflang and the sitemap.
+
+----
+
+Text:
+
+German is the default language and needs no prefix. English pages live under /en. Each page points to its translation with hreflang.
+
+The sitemap lists both languages and repeats the alternates. Search engines can pick the right version without guessing a language.
+
+Automatic language detection stays off. Opening an address shows the language of that address.

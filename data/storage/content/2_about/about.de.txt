@@ -1,0 +1,9 @@
+Title: Über uns
+
+----
+
+Text:
+
+Nordlicht ist eine erfundene Redaktion für diese Demo. Die Texte erklären, wie die Seite gebaut ist: Kirby liefert den Inhalt, Caddy liefert die Seiten aus, Vite bündelt CSS und JavaScript.
+
+Das Panel liegt unter /panel. Beim ersten Aufruf legt Kirby ein Konto an.

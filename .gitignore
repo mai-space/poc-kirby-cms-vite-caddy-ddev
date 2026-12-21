@@ -1,0 +1,78 @@
+# System files
+# ------------
+
+Icon
+.DS_Store
+
+# Temporary files
+# ---------------
+
+/public/media/*
+!/public/media/.gitkeep
+
+# Frontend build
+# --------------
+
+/node_modules
+/public/dist
+/.dev
+
+# Lock files
+# ---------------
+
+.lock
+
+# Editors
+# ---------------------------
+
+*.sublime-workspace
+/.vscode
+/.idea
+
+# DDEV generated files
+# --------------------
+
+/.ddev/.gitignore
+/.ddev/.ddev-docker-compose-*.yaml
+/.ddev/.dbimageBuild
+/.ddev/.webimageBuild
+/.ddev/.homeadditions
+/.ddev/db_snapshots
+/.ddev/traefik/config
+/.ddev/traefik/certs
+/.ddev/xhprof/xhprof_prepend.php
+
+# Composer dependencies
+# ---------------------
+
+/vendor
+/site/plugins/kirby-vite
+
+# Quality tools
+# -------------
+
+/.phpstan.cache
+/.rector.cache
+
+# -------------SECURITY-------------
+# NEVER publish these files via Git!
+# -------------SECURITY-------------
+
+# Accounts
+# ---------------
+
+/data/storage/accounts/*
+!/data/storage/accounts/.gitkeep
+
+# Runtime Files
+# ---------------
+
+/data/runtime/**
+!/data/runtime/**/
+!/data/runtime/**/.gitkeep
+!/data/runtime/README.md
+
+# License
+# ---------------
+
+/data/storage/.license

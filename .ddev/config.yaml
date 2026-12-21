@@ -1,0 +1,27 @@
+name: kirby-vite-caddy
+type: php
+docroot: public
+php_version: "8.4"
+composer_version: "2"
+nodejs_version: "22"
+omit_containers:
+  - db
+webserver_type: generic
+web_extra_daemons:
+  - name: php-fpm
+    command: php-fpm8.4 -F
+    directory: /var/www/html
+  - name: caddy
+    command: caddy run --config /var/www/html/.ddev/caddy/Caddyfile --adapter caddyfile
+    directory: /var/www/html
+web_extra_exposed_ports:
+  - name: caddy
+    container_port: 8080
+    http_port: 80
+    https_port: 443
+  - name: vite
+    container_port: 5173
+    http_port: 5172
+    https_port: 5173
+web_environment:
+  - KIRBY_DEBUG=true

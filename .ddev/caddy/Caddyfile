@@ -1,0 +1,31 @@
+# DDEV terminates TLS in the router and forwards HTTP to this container.
+# Caddy listens on 8080. DDEV's php-fpm listens on a Unix socket, not port 9000.
+{
+	auto_https off
+	admin off
+}
+
+:8080 {
+	root * /var/www/html/public
+	encode zstd gzip
+
+	@blocked {
+		path /.*
+		not path /.well-known/*
+	}
+	respond @blocked 404
+
+	@immutable path /dist/assets/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	php_fastcgi unix//run/php/php-fpm.sock
+	file_server
+}

@@ -1,0 +1,6 @@
+title: Seite
+
+fields:
+  text:
+    type: textarea
+    label: Text
