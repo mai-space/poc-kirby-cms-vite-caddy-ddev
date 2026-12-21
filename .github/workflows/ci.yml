@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php:
+    name: PHPStan and Rector
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: gd, intl
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress
+      - run: composer phpstan -- --no-progress
+      - run: composer rector -- --no-progress-bar
+
+  frontend:
+    name: ESLint and Stylelint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  # Runs the production Caddyfile against PHP-FPM, as on a real host.
+  smoke:
+    name: Production smoke test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: gd, intl
+          coverage: none
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: composer install --no-dev --no-interaction --no-progress
+      - run: npm ci
+      - run: npm run build
+      - name: Generated Vite config is committed
+        run: git diff --exit-code site/config/vite.config.php
+      - name: Install the Caddy version used in DDEV
+        run: |
+          version="$(sed -n 's/^ARG CADDY_VERSION=//p' .ddev/web-build/Dockerfile.caddy)"
+          curl -fsSL "https://github.com/caddyserver/caddy/releases/download/v${version}/caddy_${version}_linux_amd64.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin caddy
+          caddy version
+      - name: Validate the DDEV Caddyfile
+        run: caddy validate --config .ddev/caddy/Caddyfile --adapter caddyfile
+      - name: Start PHP-FPM and Caddy
+        run: |
+          php-fpm8.4 --nodaemonize --fpm-config "$PWD/tests/php-fpm.conf" > "$RUNNER_TEMP/php-fpm.log" 2>&1 &
+          sudo DOCUMENT_ROOT="$PWD/public" caddy start --config Caddyfile > "$RUNNER_TEMP/caddy.log" 2>&1
+          curl -sk --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null https://localhost/
+      - run: tests/smoke.sh https://localhost
+      - name: Show server logs
+        if: failure()
+        run: tail -n 50 "$RUNNER_TEMP"/*.log
