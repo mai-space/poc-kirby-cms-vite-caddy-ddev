@@ -10,15 +10,23 @@ Im DDEV-Webcontainer lauscht PHP-FPM auf `/run/php/php-fpm.sock`. Eine FastCGI-A
 
 ## Caddy-Snippets und Matcher
 
-Ein Caddy-Snippet, das einen benannten Matcher definiert, darf nicht zweimal importiert werden. Der zweite Import bricht mit „matcher is defined more than once“. Die Produktionsdatei definiert die Matcher deshalb direkt im Site-Block.
+Ein Caddy-Snippet mit benanntem Matcher darf im selben Site-Block nicht zweimal importiert werden. `caddy/kirby.caddy` wird je Site-Block genau einmal importiert.
+
+## `auto_https off` schaltet kein HTTP ein
+
+Eine Adresse wie `localhost` oder `example.com` bleibt auch mit `auto_https off` auf Port 443, nur ohne Zertifikat. Jede Verbindung scheitert dann am TLS-Handshake, Port 80 ist zu. Klartext-HTTP braucht `http://` in der Adresse.
+
+## Kirby hinter dem DDEV-Router
+
+Der Router beendet TLS, Kirby sieht nur HTTP und erzeugt `http://`-Adressen für Assets, Canonical und Sitemap. Auf der HTTPS-Seite blockiert der Browser CSS und JavaScript als Mixed Content. `site/config/config.php` setzt `url` deshalb aus `KIRBY_URL` oder `DDEV_PRIMARY_URL`.
 
 ## Kirby und `date.handler = intl`
 
-Mit `intl` wertet Kirby Formatangaben als ICU-Muster. `modified('c')` und `modified('U')` liefern dann keine ISO-Zeit und keinen Unix-Zeitstempel. Ohne Format liefert `modified()` den Zeitstempel. Sitemap und `dateModified` nutzen diesen Weg.
+Mit `intl` wertet Kirby Formatangaben als ICU-Muster, `modified('c')` liefert dann keine ISO-Zeit. Die Option ist nicht gesetzt: Das einzige lokalisierte Datum formatiert `ArticlePage` direkt mit `IntlDateFormatter`.
 
 ## `getkirby/rector` 1.0.0 und Rector 2.9.7
 
-Das Kirby-6-Set importiert `Rector\Renaming\ValueObject\RenameStaticMethod`. Diese Klasse fehlt in Rector 2.9.7. Rector bricht ab, sobald das Set geladen wird. Die Demo behält Rector für PHP-Regeln und lädt das Kirby-Set nicht.
+Das Kirby-6-Set importiert `Rector\Renaming\ValueObject\RenameStaticMethod`. Diese Klasse fehlt in Rector 2.9.7. Rector bricht ab, sobald das Set geladen wird. Die Demo nutzt Rector für PHP-Regeln und installiert `getkirby/rector` nicht.
 
 ## Routen und First-Class-Callables
 

@@ -1,0 +1,44 @@
+# Shared Kirby rules, imported by /Caddyfile (production) and
+# /.ddev/caddy/Caddyfile (development), so both behave the same.
+#
+# Usage: import kirby <document root> <php-fpm upstream>
+
+(kirby) {
+	root * {args[0]}
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Only existing files are immutable. A 404 during a deployment must not
+	# stay in browser caches for a year.
+	@immutable {
+		path /dist/assets/*
+		file
+	}
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	# Dotfiles are private at any depth, including dist/.vite/manifest.json.
+	# /.well-known/* is served by Kirby routes.
+	@dotfiles {
+		path_regexp (^|/)\.
+		not path /.well-known/*
+	}
+	respond @dotfiles 404
+
+	# index.php is the only PHP entry point. Never execute anything else,
+	# such as a script that ended up in /media.
+	@php {
+		path_regexp (?i)\.php(/|$)
+		not path /index.php
+	}
+	respond @php 404
+
+	php_fastcgi {args[1]}
+	file_server
+}

@@ -26,22 +26,20 @@ $items = [
       <?php snippet('languages') ?>
     </nav>
 
-    <div class="md:hidden" x-data="siteNav" @keydown.escape.window="close()">
+    <div class="md:hidden" x-data="siteNav" @keydown.escape.window="escape()" @click.outside="close()">
       <button
-        class="rounded border border-line px-3 py-2 text-sm"
+        x-ref="toggle"
+        class="nav-toggle rounded border border-line px-3 py-2 text-sm"
         type="button"
         @click="toggle()"
         :aria-expanded="open.toString()"
         aria-controls="mobile-nav"
-        :aria-label="open ? '<?= esc(t('menu.close'), 'attr') ?>' : '<?= esc(t('menu.open'), 'attr') ?>'"
       ><?= esc(t('menu')) ?></button>
       <div
         id="mobile-nav"
-        class="absolute right-5 z-20 mt-2 w-56 rounded border border-line bg-paper p-4 shadow-sm"
+        class="nav-panel absolute right-5 z-20 mt-2 w-56 rounded border border-line bg-paper p-4 shadow-sm"
         x-show="open"
         x-cloak
-        x-trap.noscroll="open"
-        @click.outside="close()"
       >
         <nav class="flex flex-col gap-3" aria-label="<?= esc(t('menu')) ?>">
           <?php foreach ($items as $item): ?>

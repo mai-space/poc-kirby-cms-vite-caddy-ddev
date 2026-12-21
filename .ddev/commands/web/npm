@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-
-## Description: Run npm inside the web container
-## Usage: npm [args]
-## Example: ddev npm install
-
-npm "$@"

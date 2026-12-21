@@ -30,6 +30,3 @@ return RectorConfig::configure()
         codeQuality: true,
         typeDeclarations: true,
     );
-    // getkirby/rector 1.0.0 is installed for Kirby upgrades, but its Kirby 6 set
-    // references Rector\Renaming\ValueObject\RenameStaticMethod, which Rector 2.9.7
-    // no longer ships. The set stays unused until those versions line up again.

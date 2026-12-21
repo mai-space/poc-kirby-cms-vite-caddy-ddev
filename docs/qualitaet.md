@@ -17,7 +17,7 @@ composer rector
 composer rector:fix
 ```
 
-Der erste Befehl ist ein Dry-Run. Das Kirby-6-Set von `getkirby/rector` bleibt ungenutzt, solange es eine Klasse verlangt, die Rector 2.9.7 nicht mitliefert.
+Der erste Befehl ist ein Dry-Run. `getkirby/rector` fehlt bewusst, solange sein Kirby-6-Set eine Klasse verlangt, die Rector 2.9.7 nicht mitliefert.
 
 ## ESLint und Stylelint
 

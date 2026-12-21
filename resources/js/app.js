@@ -1,10 +1,5 @@
 import '../css/app.css'
 import Alpine from 'alpinejs'
-import collapse from '@alpinejs/collapse'
-import focus from '@alpinejs/focus'
-
-Alpine.plugin(collapse)
-Alpine.plugin(focus)
 
 Alpine.data('siteNav', () => ({
   open: false,
@@ -13,6 +8,11 @@ Alpine.data('siteNav', () => ({
   },
   close() {
     this.open = false
+  },
+  escape() {
+    if (!this.open) return
+    this.close()
+    this.$refs.toggle.focus()
   },
 }))
 

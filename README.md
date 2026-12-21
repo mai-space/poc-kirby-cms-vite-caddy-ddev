@@ -20,7 +20,7 @@ ddev npm install
 ddev npm run build
 ```
 
-Die Seite liegt danach unter `http://kirby-vite-caddy.ddev.site`.
+Die Seite liegt danach unter `https://kirby-vite-caddy.ddev.site`.
 
 Für Hot Reload:
 

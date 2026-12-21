@@ -2,7 +2,6 @@
 
 @source "../../site/templates/**/*.php";
 @source "../../site/snippets/**/*.php";
-@source "../../site/controllers/**/*.php";
 
 @theme {
   --color-paper: #f6f1e7;
@@ -39,8 +38,10 @@
     outline-offset: 3px;
   }
 
-  [x-cloak] {
-    display: none !important;
+  @media (scripting: enabled) {
+    [x-cloak] {
+      display: none !important;
+    }
   }
 }
 
@@ -65,6 +66,18 @@
 
   .prose p + p {
     margin-top: 1rem;
+  }
+}
+
+/* Without JavaScript the mobile menu is always open and needs no button. */
+@media (scripting: none) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-panel[x-cloak] {
+    display: block !important;
+    position: static;
   }
 }
 

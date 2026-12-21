@@ -182,7 +182,6 @@ final class Seo
             }
         }
 
-        // With date.handler = intl, format strings are ICU patterns. No format returns a timestamp.
         $modified = $page->modified();
         $modifiedIso = is_int($modified) ? date('c', $modified) : null;
 

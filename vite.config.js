@@ -2,9 +2,9 @@ import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import kirby from 'vite-plugin-kirby'
 
-export default defineConfig(({ mode }) => ({
-  base: mode === 'development' ? '/' : '/dist/',
-  // Kirby already serves /workspace/public. Vite must not treat it as a static asset dir.
+export default defineConfig(({ command }) => ({
+  base: command === 'serve' ? '/' : '/dist/',
+  // The web server already serves public/. Vite must not treat it as a static asset dir.
   publicDir: false,
   build: {
     outDir: 'public/dist',
@@ -19,9 +19,11 @@ export default defineConfig(({ mode }) => ({
     host: '0.0.0.0',
     port: 5173,
     strictPort: true,
-    cors: true,
-    origin: process.env.DDEV_PRIMARY_URL
-      ? `${process.env.DDEV_PRIMARY_URL}:5173`
+    cors: {
+      origin: /^https?:\/\/([a-z0-9-]+\.)*(ddev\.site|localhost)(:\d+)?$/i,
+    },
+    origin: process.env.DDEV_PRIMARY_URL_WITHOUT_PORT
+      ? `${process.env.DDEV_PRIMARY_URL_WITHOUT_PORT}:5173`
       : undefined,
   },
   plugins: [

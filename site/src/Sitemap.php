@@ -57,7 +57,6 @@ final class Sitemap
                 continue;
             }
 
-            // With date.handler = intl, format strings are ICU patterns. No format returns a timestamp.
             $modified = $page->modified();
             $lastmod = is_int($modified) ? gmdate('c', $modified) : gmdate('c');
 

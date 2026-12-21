@@ -10,8 +10,6 @@ return [
     'translations' => [
         'skip' => 'Skip to content',
         'menu' => 'Menu',
-        'menu.open' => 'Open menu',
-        'menu.close' => 'Close menu',
         'language' => 'Language',
         'nav.home' => 'Home',
         'nav.blog' => 'Journal',

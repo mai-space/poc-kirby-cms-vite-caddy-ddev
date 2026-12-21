@@ -6,13 +6,13 @@ Der Auftrag ließ die Detailentscheidungen offen. Diese Punkte sind gesetzt und 
 
 Aktuell ist Kirby 6.0.3. Das Composerkit liefert Composer, das Public-Folder-Setup und den Datenordner `data/`. Inhalt liegt deshalb in `data/storage/content`, Sprachen in `data/storage/languages`.
 
-PHP ist in DDEV auf 8.4 festgelegt. Kirby 6 unterstützt 8.3 bis 8.6. Der Host dieser Arbeitsumgebung hatte PHP 8.3; beides bleibt innerhalb der Vorgabe von Kirby 6.
+PHP ist in DDEV auf 8.4 festgelegt, Node.js auf 24 (LTS). Kirby 6 unterstützt 8.3 bis 8.6. Der Host dieser Arbeitsumgebung hatte PHP 8.3; beides bleibt innerhalb der Vorgabe von Kirby 6.
 
 ## Caddy statt des DDEV-Standardservers
 
 DDEV bietet `nginx-fpm`, `apache-fpm` und `generic`. Caddy ist kein eigener `webserver_type`. Die Demo nutzt deshalb `webserver_type: generic`, startet `php-fpm` und Caddy 2.11.9 selbst und legt den Document Root auf `public`.
 
-Die Produktionsdatei ist `Caddyfile`. Die DDEV-Datei ist `.ddev/caddy/Caddyfile`. DDEV beendet TLS im Router, deshalb hört Caddy im Container auf 8080 ohne eigenes HTTPS.
+Die Produktionsdatei ist `Caddyfile`. Die DDEV-Datei ist `.ddev/caddy/Caddyfile`. Beide importieren dieselben Regeln aus `caddy/kirby.caddy`, damit Fehler schon in der Entwicklung auffallen. Ausgeführt wird nur `index.php`, Dotfiles sind auf jeder Ebene gesperrt. DDEV beendet TLS im Router, deshalb hört Caddy im Container auf 8080 ohne eigenes HTTPS.
 
 PHP-FPM in DDEV lauscht auf `/run/php/php-fpm.sock`, nicht auf Port 9000.
 
@@ -22,7 +22,7 @@ Die Verbindung zu Kirby übernimmt `arnoson/kirby-vite` 6.0.0 mit `vite-plugin-k
 
 Zum Zeitpunkt der Demo: Vite 8.4.5, Tailwind CSS 4.3.5, Alpine.js 3.17.6, ESLint 10.17.0, Stylelint 18.2.0, PHPStan 2.4.0, Rector 2.9.7.
 
-Tailwind CSS 4 läuft über `@tailwindcss/vite`. Alpine wird als ES-Modul importiert. Nur `@alpinejs/collapse` und `@alpinejs/focus` kommen dazu. Nicht importierte Plugins landen nicht im Bundle. Der Alpine-Kern selbst ist eine Laufzeit und wird nicht in einzelne Direktiven zerlegt.
+Tailwind CSS 4 läuft über `@tailwindcss/vite`. Alpine wird als ES-Modul importiert. Plugins gibt es keine: `collapse` war ungenutzt, und das Menü ist kein modaler Dialog, braucht also keine Fokusfalle aus `focus`. Das Bundle schrumpft dadurch von 80 auf 54 kB (gzip 27 auf 19 kB). Der Alpine-Kern selbst ist eine Laufzeit und wird nicht in einzelne Direktiven zerlegt.
 
 Schriften kommen aus dem System. Es gibt keinen zusätzlichen Font-Request.
 
@@ -44,4 +44,4 @@ PHPStan läuft mit `level: max`, derzeit Level 10. Geprüft werden Einstieg, Kon
 
 Anwendungscode liest Felder deshalb über `content()->get('feld')`. Das ist eine echte Methode und liefert ein `Field`.
 
-Rector nutzt PHP 8.3, Dead Code, Code Quality und Typdeklarationen. `getkirby/rector` ist installiert, sein Kirby-6-Set wird aber nicht geladen. Siehe Befunde.
+Rector nutzt PHP 8.3, Dead Code, Code Quality und Typdeklarationen. `getkirby/rector` ist nicht installiert, weil sein Kirby-6-Set mit Rector 2.9.7 abbricht. Siehe Befunde.

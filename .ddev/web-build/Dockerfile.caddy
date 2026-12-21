@@ -1,12 +1,9 @@
-ARG BASE_IMAGE
-FROM $BASE_IMAGE
-
-ARG TARGETARCH
+# DDEV appends this file to its own Dockerfile and provides TARGETARCH.
 ARG CADDY_VERSION=2.11.9
 
 # Pin the Caddy release. The checksum covers the linux tarball for the build architecture.
 RUN set -eux; \
-    arch="${TARGETARCH:-amd64}"; \
+    arch="${TARGETARCH}"; \
     curl -fsSL -o /tmp/caddy.tar.gz "https://github.com/caddyserver/caddy/releases/download/v${CADDY_VERSION}/caddy_${CADDY_VERSION}_linux_${arch}.tar.gz"; \
     curl -fsSL -o /tmp/caddy_checksums.txt "https://github.com/caddyserver/caddy/releases/download/v${CADDY_VERSION}/caddy_${CADDY_VERSION}_checksums.txt"; \
     expected="$(grep "caddy_${CADDY_VERSION}_linux_${arch}.tar.gz" /tmp/caddy_checksums.txt | awk '{print $1}')"; \

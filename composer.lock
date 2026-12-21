@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "04bae28a6427e5070a8416c3299bf459",
+    "content-hash": "44751f08b811e53a62a0541077d512eb",
     "packages": [
         {
             "name": "arnoson/kirby-vite",
@@ -1439,57 +1439,6 @@
         }
     ],
     "packages-dev": [
-        {
-            "name": "getkirby/rector",
-            "version": "1.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/getkirby/rector.git",
-                "reference": "f48d2a21ef252aa55253698faae12d8c5ed2f38a"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/getkirby/rector/zipball/f48d2a21ef252aa55253698faae12d8c5ed2f38a",
-                "reference": "f48d2a21ef252aa55253698faae12d8c5ed2f38a",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.2",
-                "rector/rector": "^2.2"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^12.0"
-            },
-            "type": "rector-extension",
-            "autoload": {
-                "psr-4": {
-                    "Kirby\\Rector\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "description": "Rector rules to upgrade Kirby sites and plugins",
-            "keywords": [
-                "kirby",
-                "rector",
-                "refactoring",
-                "upgrade"
-            ],
-            "support": {
-                "issues": "https://github.com/getkirby/rector/issues",
-                "source": "https://github.com/getkirby/rector/tree/1.0.0"
-            },
-            "funding": [
-                {
-                    "url": "https://getkirby.com/buy",
-                    "type": "custom"
-                }
-            ],
-            "time": "2026-10-15T11:26:49+00:00",
-            "published-time": "2026-10-15T11:33:05+00:00"
-        },
         {
             "name": "phpstan/phpstan",
             "version": "2.4.0",
