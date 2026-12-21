@@ -1,0 +1,13 @@
+Title: About
+
+----
+
+Slug: about
+
+----
+
+Text:
+
+Nordlicht is a fictional desk for this demo. The texts explain how the site is built: Kirby serves the content, Caddy serves the pages, and Vite bundles CSS and JavaScript.
+
+The Panel lives at /panel. On the first visit Kirby creates an account.

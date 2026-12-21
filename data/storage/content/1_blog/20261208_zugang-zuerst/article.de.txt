@@ -1,0 +1,23 @@
+Title: Zugang zuerst
+
+----
+
+Date: 2026-12-08
+
+----
+
+Intro: Barrierefreiheit beginnt bei Sprache, Struktur und Fokus, nicht bei einem Plugin.
+
+----
+
+Description: Barrierefreiheit als Ausgangspunkt für Überschriften, Links und Tastaturbedienung.
+
+----
+
+Text:
+
+Jede Seite hat eine Hauptüberschrift, einen Sprunglink und Landmarken für Kopf, Inhalt und Fuß. Links sind als Links erkennbar und der Fokus bleibt sichtbar.
+
+Die Sprachumschaltung nennt die Sprache im Linktext. So hören Screenreader nicht nur einen Code, sondern Deutsch oder English.
+
+Kontrast und Zeilenlänge sind so gewählt, dass längere Absätze lesbar bleiben. Bewegung wird reduziert, wenn das Betriebssystem das verlangt.

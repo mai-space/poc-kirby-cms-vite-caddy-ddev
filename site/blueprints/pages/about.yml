@@ -1,0 +1,6 @@
+title: Über uns
+
+fields:
+  text:
+    type: textarea
+    label: Text

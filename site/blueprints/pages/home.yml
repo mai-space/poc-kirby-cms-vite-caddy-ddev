@@ -1,0 +1,9 @@
+title: Startseite
+
+fields:
+  headline:
+    type: text
+    label: Überschrift
+  text:
+    type: textarea
+    label: Text

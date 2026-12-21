@@ -1,0 +1,18 @@
+title: Site
+
+fields:
+  description:
+    type: textarea
+    label: Beschreibung
+  author:
+    type: text
+    label: Herausgeber
+  email:
+    type: email
+    label: Kontakt
+  copyright:
+    type: text
+    label: Copyright
+  pages:
+    type: pagelist
+    label: Seiten

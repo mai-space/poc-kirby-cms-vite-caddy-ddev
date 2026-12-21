@@ -1,0 +1,27 @@
+Title: Access first
+
+----
+
+Slug: access-first
+
+----
+
+Date: 2026-12-08
+
+----
+
+Intro: Accessibility starts with language, structure and focus, not with a plugin.
+
+----
+
+Description: Accessibility as the starting point for headings, links and keyboard use.
+
+----
+
+Text:
+
+Every page has one main heading, a skip link and landmarks for header, content and footer. Links look like links and focus stays visible.
+
+The language switch names the language in the link text. Screen readers then hear Deutsch or English, not only a code.
+
+Contrast and line length are chosen so longer paragraphs stay readable. Motion is reduced when the operating system asks for that.

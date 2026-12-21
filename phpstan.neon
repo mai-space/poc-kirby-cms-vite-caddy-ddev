@@ -1,0 +1,14 @@
+parameters:
+    level: max
+    paths:
+        - public/index.php
+        - site/config
+        - site/src
+        - site/models
+        - site/controllers
+        - rector.php
+    excludePaths:
+        - site/config/vite.config.php
+    bootstrapFiles:
+        - phpstan-bootstrap.php
+    tmpDir: .phpstan.cache

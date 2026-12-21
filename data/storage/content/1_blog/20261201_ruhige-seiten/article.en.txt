@@ -1,0 +1,27 @@
+Title: Calm pages stay fast
+
+----
+
+Slug: calm-pages-stay-fast
+
+----
+
+Date: 2026-12-01
+
+----
+
+Intro: Less weight helps readers more than another widget.
+
+----
+
+Description: Why a calm page with little JavaScript stays faster and clearer.
+
+----
+
+Text:
+
+A page gets slow when it loads more than it shows. Fonts, scripts and large images cost time before the first paragraph appears.
+
+This demo loads one bundled stylesheet and a small script. The menu on narrow screens is the only interaction that needs JavaScript.
+
+Readers without JavaScript still get the navigation once the window is wide enough. On small screens the content stays reachable because every page carries its own links.

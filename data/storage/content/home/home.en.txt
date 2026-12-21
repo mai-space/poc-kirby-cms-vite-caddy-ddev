@@ -1,0 +1,13 @@
+Title: Home
+
+----
+
+Headline: Pages made for reading
+
+----
+
+Text:
+
+Nordlicht is a demo for Kirby, Caddy and Vite. The journal publishes articles in two languages, plus a sitemap and the usual files for crawlers.
+
+The design stays deliberately plain: high contrast, a visible focus style and very little JavaScript.

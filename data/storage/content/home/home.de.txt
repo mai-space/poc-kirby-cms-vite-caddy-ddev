@@ -1,0 +1,13 @@
+Title: Start
+
+----
+
+Headline: Seiten, die man lesen kann
+
+----
+
+Text:
+
+Nordlicht ist eine Demo für Kirby, Caddy und Vite. Das Journal zeigt Beiträge in zwei Sprachen, eine Sitemap und die üblichen Dateien für Crawler.
+
+Die Gestaltung bleibt bewusst schlicht: hoher Kontrast, sichtbarer Fokus und wenig JavaScript.

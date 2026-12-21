@@ -1,0 +1,16 @@
+title: Beitrag
+
+fields:
+  date:
+    type: date
+    label: Datum
+    default: today
+  intro:
+    type: textarea
+    label: Einleitung
+  description:
+    type: textarea
+    label: Meta-Beschreibung
+  text:
+    type: textarea
+    label: Text

@@ -1,0 +1,17 @@
+Title: Nordlicht
+
+----
+
+Description: A small journal about calm websites, plain language, and pages that stay fast and accessible.
+
+----
+
+Author: Nordlicht Editors
+
+----
+
+Email: editors@example.test
+
+----
+
+Copyright: © 2026 Nordlicht

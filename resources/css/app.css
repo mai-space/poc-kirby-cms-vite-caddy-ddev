@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@source "../../site/templates/**/*.php";
+@source "../../site/snippets/**/*.php";
+@source "../../site/controllers/**/*.php";
+
+@theme {
+  --color-paper: #f6f1e7;
+  --color-ink: #1c1915;
+  --color-muted: #4e4942;
+  --color-line: #d9d0c1;
+  --color-focus: #0b4f8a;
+  --font-sans: "Segoe UI", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", palatino, "Times New Roman", serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+
+  a {
+    color: var(--color-focus);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  [x-cloak] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 50;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.6rem 0.9rem;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .prose {
+    max-width: 68ch;
+  }
+
+  .prose p + p {
+    margin-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

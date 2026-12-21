@@ -1,0 +1,23 @@
+Title: Zwei Sprachen, klare Adressen
+
+----
+
+Date: 2026-12-15
+
+----
+
+Intro: Die Standardsprache liegt unter der Wurzel, Englisch unter /en.
+
+----
+
+Description: Wie die Demo deutsche und englische Adressen, hreflang und die Sitemap verbindet.
+
+----
+
+Text:
+
+Deutsch ist die Standardsprache und braucht kein Präfix. Englische Seiten liegen unter /en. Jede Seite verweist mit hreflang auf ihre Übersetzung.
+
+Die Sitemap listet beide Sprachen und wiederholt die Alternativen. So finden Suchmaschinen die passende Fassung, ohne eine Sprache zu raten.
+
+Die automatische Spracherkennung bleibt aus. Wer eine Adresse öffnet, sieht die Sprache dieser Adresse.
